@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSTWLMC | 網上學習資源平台</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans TC for Traditional Chinese -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .nav-item {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #fbbf24; /* Amber-400 */
+            transition: width 0.3s;
+        }
+        .nav-item:hover::after {
+            width: 100%;
+        }
+        /* Hero Pattern Background */
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .grade-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo / School Name -->
+                <a href="#" class="flex items-center space-x-2 font-bold text-xl tracking-wide">
+                    <i class="fas fa-graduation-cap text-yellow-400 text-2xl"></i>
+                    <span>BSTWLMC</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center font-medium">
+                    <a href="#admin" class="nav-item hover:text-yellow-300"><i class="fas fa-toolbox mr-1"></i>行政工具</a>
+                    <a href="#chinese" class="nav-item hover:text-yellow-300">中文</a>
+                    <a href="#english" class="nav-item hover:text-yellow-300">English</a>
+                    <a href="#math" class="nav-item hover:text-yellow-300">數學</a>
+                    <a href="#humanities" class="nav-item hover:text-yellow-300">人文</a>
+                    <a href="#science" class="nav-item hover:text-yellow-300">科學</a>
+                    <a href="#others" class="nav-item hover:text-yellow-300">其他</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none hover:text-yellow-400 transition">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-800 border-t border-blue-700">
+            <a href="#admin" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-toolbox w-6 text-center"></i> 行政工具</a>
+            <a href="#chinese" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-book w-6 text-center"></i> 中文</a>
+            <a href="#english" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-language w-6 text-center"></i> English</a>
+            <a href="#math" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-calculator w-6 text-center"></i> 數學</a>
+            <a href="#humanities" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-globe-asia w-6 text-center"></i> 人文</a>
+            <a href="#science" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-flask w-6 text-center"></i> 科學</a>
+            <a href="#others" class="block py-3 px-4 hover:bg-blue-700 transition"><i class="fas fa-ellipsis-h w-6 text-center"></i> 其他</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-blue-600 text-white hero-pattern">
+        <div class="container mx-auto px-4 py-12 md:py-16 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold mb-4">BSTWLMC 網上學習資源平台</h1>
+            <p class="text-lg md:text-xl text-blue-100 mb-8 font-medium tracking-wide">發揮恩賜、勵行奮志、培育素養、發光發亮</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 flex-grow">
+        
+        <!-- Admin Tools Section -->
+        <section id="admin" class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="w-1.5 h-8 bg-yellow-500 mr-3 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-800">常用行政工具</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                
+                <!-- NEW: HTML Upload Card -->
+                <div class="bg-yellow-50 p-6 rounded-lg shadow-md border-2 border-yellow-400 group relative flex flex-col justify-between">
+                    <div>
+                        <div class="absolute top-0 right-0 bg-yellow-400 text-white text-xs font-bold px-2 py-1 rounded-bl-lg">老師專用</div>
+                        <div class="text-yellow-600 text-3xl mb-3">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-gray-800">資源發布</h3>
+                        <p class="text-xs text-gray-500 mb-3">上載 HTML 教材文件</p>
+                    </div>
+                    
+                    <!-- File Input UI -->
+                    <div class="mt-2">
+                        <label class="block text-xs font-medium text-gray-700 mb-1">選擇檔案 (.html)</label>
+                        <input type="file" accept=".html" class="block w-full text-xs text-gray-500
+                            file:mr-2 file:py-1 file:px-2
+                            file:rounded-full file:border-0
+                            file:text-xs file:font-semibold
+                            file:bg-yellow-100 file:text-yellow-700
+                            hover:file:bg-yellow-200
+                        "/>
+                        <button onclick="alert('上載功能需要連接後端伺服器 (e.g. Google Drive / Firebase) 才能運作。此為演示界面。')" class="mt-3 w-full bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium py-1.5 rounded transition shadow">
+                            <i class="fas fa-paper-plane mr-1"></i> 確認上載
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tool 1: eClass -->
+                <a href="#" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-1 border-l-4 border-blue-500 group flex flex-col justify-center h-full">
+                    <div class="text-blue-500 text-3xl mb-3 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">eClass</h3>
+                    <p class="text-xs text-gray-500 mt-1">出勤及電子通告</p>
+                </a>
+
+                <!-- Tool 2: Classroom -->
+                <a href="#" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-1 border-l-4 border-green-500 group flex flex-col justify-center h-full">
+                    <div class="text-green-500 text-3xl mb-3 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Classroom</h3>
+                    <p class="text-xs text-gray-500 mt-1">Google 教室</p>
+                </a>
+
+                <!-- Tool 3: Drive -->
+                <a href="#" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-1 border-l-4 border-red-500 group flex flex-col justify-center h-full">
+                    <div class="text-red-500 text-3xl mb-3 group-hover:scale-110 transition duration-300">
+                        <i class="fab fa-google-drive"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">雲端硬碟</h3>
+                    <p class="text-xs text-gray-500 mt-1">校內文件分享</p>
+                </a>
+
+                <!-- Tool 4: Webmail -->
+                <a href="#" class="bg-white p-6 rounded-lg shadow hover:shadow-lg transition transform hover:-translate-y-1 border-l-4 border-purple-500 group flex flex-col justify-center h-full">
+                    <div class="text-purple-500 text-3xl mb-3 group-hover:scale-110 transition duration-300">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Webmail</h3>
+                    <p class="text-xs text-gray-500 mt-1">學校電郵系統</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Subjects Grid -->
+        <section id="subjects">
+            <div class="flex items-center mb-6">
+                <div class="w-1.5 h-8 bg-blue-900 mr-3 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-gray-800">學科資源中心</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Chinese -->
+                <div id="chinese" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition">
+                    <div class="bg-red-50 p-4 border-b border-red-100 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-red-800">中文科</h3>
+                        <i class="fas fa-pen-nib text-red-300 text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-500 mb-3 font-medium">請選擇年級：</p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-red-100 text-gray-700 hover:text-red-700 py-2 rounded text-sm transition">小一</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-red-100 text-gray-700 hover:text-red-700 py-2 rounded text-sm transition">小二</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-red-100 text-gray-700 hover:text-red-700 py-2 rounded text-sm transition">小三</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-red-100 text-gray-700 hover:text-red-700 py-2 rounded text-sm transition">小四</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-red-100 text-gray-700 hover:text-red-700 py-2 rounded text-sm transition">小五</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-red-100 text-gray-700 hover:text-red-700 py-2 rounded text-sm transition">小六</a>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <a href="#" class="text-red-600 text-sm font-medium hover:underline flex justify-between items-center">
+                                <span>中文科公告</span>
+                                <i class="fas fa-bullhorn text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English -->
+                <div id="english" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition">
+                    <div class="bg-blue-50 p-4 border-b border-blue-100 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-blue-800">English Dept</h3>
+                        <i class="fas fa-language text-blue-300 text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-500 mb-3 font-medium">Select Grade:</p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-blue-100 text-gray-700 hover:text-blue-700 py-2 rounded text-sm transition">P1</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-blue-100 text-gray-700 hover:text-blue-700 py-2 rounded text-sm transition">P2</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-blue-100 text-gray-700 hover:text-blue-700 py-2 rounded text-sm transition">P3</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-blue-100 text-gray-700 hover:text-blue-700 py-2 rounded text-sm transition">P4</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-blue-100 text-gray-700 hover:text-blue-700 py-2 rounded text-sm transition">P5</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-blue-100 text-gray-700 hover:text-blue-700 py-2 rounded text-sm transition">P6</a>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <a href="#" class="text-blue-600 text-sm font-medium hover:underline flex justify-between items-center">
+                                <span>Announcement</span>
+                                <i class="fas fa-bullhorn text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Math -->
+                <div id="math" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition">
+                    <div class="bg-green-50 p-4 border-b border-green-100 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-green-800">數學科</h3>
+                        <i class="fas fa-square-root-alt text-green-300 text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-500 mb-3 font-medium">請選擇年級：</p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-green-100 text-gray-700 hover:text-green-700 py-2 rounded text-sm transition">小一</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-green-100 text-gray-700 hover:text-green-700 py-2 rounded text-sm transition">小二</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-green-100 text-gray-700 hover:text-green-700 py-2 rounded text-sm transition">小三</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-green-100 text-gray-700 hover:text-green-700 py-2 rounded text-sm transition">小四</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-green-100 text-gray-700 hover:text-green-700 py-2 rounded text-sm transition">小五</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-green-100 text-gray-700 hover:text-green-700 py-2 rounded text-sm transition">小六</a>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <a href="#" class="text-green-600 text-sm font-medium hover:underline flex justify-between items-center">
+                                <span>數學科公告</span>
+                                <i class="fas fa-shapes text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Humanities -->
+                <div id="humanities" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition">
+                    <div class="bg-orange-50 p-4 border-b border-orange-100 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-orange-800">人文學科</h3>
+                        <i class="fas fa-globe-asia text-orange-300 text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-500 mb-3 font-medium">請選擇年級：</p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-orange-100 text-gray-700 hover:text-orange-700 py-2 rounded text-sm transition">小一</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-orange-100 text-gray-700 hover:text-orange-700 py-2 rounded text-sm transition">小二</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-orange-100 text-gray-700 hover:text-orange-700 py-2 rounded text-sm transition">小三</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-orange-100 text-gray-700 hover:text-orange-700 py-2 rounded text-sm transition">小四</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-orange-100 text-gray-700 hover:text-orange-700 py-2 rounded text-sm transition">小五</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-orange-100 text-gray-700 hover:text-orange-700 py-2 rounded text-sm transition">小六</a>
+                         </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <a href="#" class="text-green-600 text-sm font-medium hover:underline flex justify-between items-center">
+                                <span>人文科公告</span>
+                                <i class="fas fa-shapes text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Science -->
+                <div id="science" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition">
+                    <div class="bg-indigo-50 p-4 border-b border-indigo-100 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-indigo-800">科學科</h3>
+                        <i class="fas fa-flask text-indigo-300 text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-sm text-gray-500 mb-3 font-medium">請選擇年級：</p>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 py-2 rounded text-sm transition">小一</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 py-2 rounded text-sm transition">小二</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 py-2 rounded text-sm transition">小三</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 py-2 rounded text-sm transition">小四</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 py-2 rounded text-sm transition">小五</a>
+                            <a href="#" class="grade-btn bg-gray-50 hover:bg-indigo-100 text-gray-700 hover:text-indigo-700 py-2 rounded text-sm transition">小六</a>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <a href="#" class="text-green-600 text-sm font-medium hover:underline flex justify-between items-center">
+                                <span>科學科公告</span>
+                                <i class="fas fa-shapes text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Others -->
+                <div id="others" class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200 hover:shadow-md transition">
+                    <div class="bg-gray-100 p-4 border-b border-gray-200 flex justify-between items-center">
+                        <h3 class="font-bold text-xl text-gray-700">其他組別</h3>
+                        <i class="fas fa-hands-helping text-gray-400 text-2xl"></i>
+                    </div>
+                    <div class="p-4">
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><a href="#" class="hover:text-gray-900 flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> 訓導及輔導組</a></li>
+                            <li><a href="#" class="hover:text-gray-900 flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> 升學就業輔導</a></li>
+                            <li><a href="#" class="hover:text-gray-900 flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> 課外活動 (ECA)</a></li>
+                            <li><a href="#" class="hover:text-gray-900 flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> 圖書館</a></li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-gray-100">
+                            <a href="#" class="text-gray-600 text-sm font-medium hover:underline">查看更多 &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8">
+        <div class="container mx-auto px-4 text-center md:text-left">
+            <div class="border-t border-gray-700 mt-8 pt-4 text-center text-xs text-gray-500">
+                &copy; 2025 BSTWLMC. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking a link
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
